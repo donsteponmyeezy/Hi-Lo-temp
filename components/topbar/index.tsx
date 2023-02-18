@@ -297,7 +297,7 @@ export const Topbar = ({ className, creditUpdated, setCreditUpdated }: NavbarPro
       </div>
       <div className='inline-flex items-center h-16 px-8 gap-x-8 border-l-slate-400 last:border-l-[1px]'>
         <Select
-          defaultOption={isDepositing ? "Depositing..." : isWithdrawing ? "Withdrawing..." : balance.toFixed(3) + "SOL,"+balanceBonk.toFixed(3) + "BONK"}
+          defaultOption={isDepositing ? "Depositing..." : isWithdrawing ? "Withdrawing..." : "Deposit/Withdraw"}
           options={options}
           handler={handleChange}
           closeHandler={handleClose}
