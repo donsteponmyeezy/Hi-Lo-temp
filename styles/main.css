@@ -58,14 +58,6 @@ h2 {
   @apply mb-4 text-lg font-bold text-slate-400;
 }
 
-.header-info {
-  color: #e4d9c7;
-  margin-bottom: 15px;
-  font-size: 30px;
-  line-height: 35px;
-  text-align: center;
-}
-
 .main {
   @apply mt-8 mr-auto mb-8 m-auto;
 }
