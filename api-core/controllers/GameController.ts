@@ -5,20 +5,8 @@ import * as web3 from "@solana/web3.js";
 import bs58 from "bs58";
 import base58 from "bs58";
 import { verifySocketNonce } from '../middleware/verifySocketNonce';
-import { $BONK_DECIMALS } from '@/utils';
+import { $BONK_DECIMALS, cardRanks, MULTIPLIERS, redSuits } from '@/utils';
 
-const cardRanks = ["2","3","4","5","6","7","8","9","10","JACK","QUEEN","KING","ACE",];
-const redSuits = [
-  "HEARTS",
-  "DIAMONDS"
-]
-const MULTIPLIERS = {
-  high: [1.046875,1.127272727,1.23375,1.354166667,1.534375,1.780357143,2,2.4225,2.86875,3.6125,5.1,10,0],
-  low: [0,10,5.1,3.6125,2.86875,2.4225,,2,1.780357143,1.534375,1.354166667,1.23375,1.127272727,1.046875],
-  same: [12,12,12,12,12,12,12,12,12,12,12,12,12],
-  suit: 3,
-  color: 1.5,
-}
 const ShuffleDeckUrl =
   "https://www.deckofcardsapi.com/api/deck/new/shuffle/?deck_count=1";
 const makeDrawCardUrl = (deckId: any) =>
@@ -47,38 +35,31 @@ const handleGuess = (cardOne: any, cardTwo: any, guess: any, betAmount: number, 
   switch (guess) {
     case "high":
       if(rankResult > 0){
-        multiplier = MULTIPLIERS.high[rankTwo];
+        multiplier = MULTIPLIERS.high[rankOne];
         correct = true;
       }
       break;
     case "low":
       if(rankResult < 0){
-        multiplier = MULTIPLIERS.low[rankTwo];
+        multiplier = MULTIPLIERS.low[rankOne];
         correct = true;
       }
       break;
     case "same":
       if(rankResult === 0){
-        multiplier = MULTIPLIERS.same[rankTwo];
+        multiplier = MULTIPLIERS.same[rankOne];
         correct = true;
       }
       break;
     default:
       break;
   }
-
   if(sameSuit && pSameSuit){
     multiplier *= MULTIPLIERS.suit;
-  }else{
-    if(pSameSuit && !sameSuit) correct = false;
   }
-
   if(sameColor && pSameColor){
     multiplier *= MULTIPLIERS.color;
-  }else{
-    if(pSameColor && !sameColor) correct = false;
   }
-  
   const score = correct ? betAmount * multiplier : 0;
   return {correct, score}
 };
