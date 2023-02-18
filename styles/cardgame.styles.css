@@ -1,13 +1,15 @@
 html {
   background: url('/imgs/bg3.webp') center center/cover;
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   font-family: 'Poppins', sans-serif;
 }
-.font-poppins{
+
+.font-poppins {
   font-family: 'Poppins', sans-serif;
 }
 
@@ -59,10 +61,12 @@ ul li {
   font-size: 17px;
   box-shadow: 5px 5px 7px rgba(0, 0, 0, 0.551);
 }
+
 .instructions {
   text-align: center;
   color: white;
 }
+
 .instructions-2 {
   margin-top: 60px;
   text-align: center;
@@ -136,9 +140,7 @@ ul li {
   opacity: 0.6;
 }
 
-.card-container div
-
-.h-l-btn {
+.card-container div .h-l-btn {
   margin-left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -162,6 +164,7 @@ ul li {
   width: 160px;
   height: 200px;
   perspective: 600px;
+  position: relative;
 }
 
 .flip-card {
@@ -205,6 +208,7 @@ ul li {
   align-items: center;
   border-bottom: 1px solid #fde3b0;
 }
+
 .border-bottom {
   border-bottom: 1px solid #fde3b0;
 }
@@ -237,12 +241,23 @@ ul li {
   color: white;
 }
 
+.flip-btn {
+  margin: 10px 0px 10px 2px;
+  width: 155px;
+  background-color: #58aebd;
+  border: none;
+  border-radius: 5px;
+  padding: 3px;
+  color: white;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.613);
+}
+
 .bet-amount {
   display: flex;
   flex-direction: column !important;
   justify-content: center;
   align-items: center;
-  
+
 }
 
 .bet-amount div {
@@ -263,6 +278,13 @@ ul li {
   flex-direction: column !important;
   justify-content: center;
   align-items: center;
+}
+
+.choice {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column !important;
 }
 
 .choice-div button {
@@ -296,12 +318,14 @@ ul li {
   height: 100px;
   align-items: center;
 }
+
 .overlap {
   background-color: #1b1b1b;
   opacity: 0.6;
   z-index: -1;
   position: absolute;
 }
+
 .bet-select {
   cursor: pointer;
   background-color: #1b1b1b;
@@ -315,4 +339,67 @@ ul li {
 .no-select {
   cursor: pointer;
   background-color: #1b1b1b;
+}
+
+.counter {
+  position: absolute;
+  margin: 0 !important;
+  color: red;
+  font-weight: bold;
+  font-size: 5rem;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%) translateX(-50%);
+}
+
+.popup-container {
+  position: fixed;
+  margin: 0 !important;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.popup-body {
+  position: absolute;
+  margin: 0 !important;
+  padding: 20px;
+  /* left: 30%;
+  right: 30%;
+  bottom: 30%;
+  top: 30%; */
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%) translateX(-50%);
+  text-align: center;
+  margin: auto;
+  border-radius: 15px;
+  border-color: black;
+  background: white;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.image-container {
+  display: flex;
+  justify-content: center;
+}
+
+.congratulation {
+  font-weight: bold;
+  font-size: 2rem;
+  font-family: cursive;
+  color: crimson;
+}
+
+.popup-text {
+  font-size: 1.4rem;
+  font-family: revert;
+}
+
+.popup-button-container {
+  margin-top: 30px !important;
 }
