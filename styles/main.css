@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import url('./cardgame.styles.css');
+
+/* input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance:textfield;
+} */
+
+.app {
+  @apply min-h-screen;
+  @apply text-black;
+
+  display: grid;
+  grid-template-areas:
+    'topbar topbar topbar'
+    'sidebar content content';
+  grid-template-rows: min-content 1fr;
+  grid-template-columns: auto 1fr 1fr;
+}
+
+/* Grid areas */
+.grid-sidebar {
+  grid-area: sidebar;
+}
+
+.grid-topbar {
+  grid-area: topbar;
+}
+
+.grid-content {
+  grid-area: content;
+}
+
+/* Wallet Button Overrides */
+button.wallet-adapter-button {
+  @apply justify-center bg-slate-500;
+}
+
+.wallet-adapter-button-start-icon {
+  @apply hidden;
+}
+
+h1 {
+  @apply text-3xl font-bold;
+}
+
+h2 {
+  @apply mb-4 text-lg font-bold text-slate-400;
+}
+
+.main {
+  @apply mt-8 mr-auto mb-8 m-auto;
+}
+
+
+@screen md {
+  .main {
+    @apply w-full;
+    @apply pr-8 pl-8;
+  }
+}
+
+.header__buttons {
+  @apply inline-flex items-center justify-between;
+  @apply w-full;
+  @apply mb-4;
+}
+
+.link {
+  @apply block;
+  @apply text-center;
+}
+
+.current-global-state {
+  @apply mb-8;
+}
+
+.current-global-state p span {
+  @apply font-bold;
+}
+.h-sep {
+  height: 35rem;
+}
+.switch--button {
+  display: inline-block;
+  border-radius: 50px;
+  width: 60px;
+  height: 26px;
+  border: 1px solid;
+  box-shadow: inset 0px 2px 2px rgba(0, 0, 0, 0.25);
+  background-color: #ffffff;
+  border-color: #2e13d2;
+  position: relative;
+}
+.switch--button:hover {
+  cursor: pointer;
+}
+.switch--button--knob--left {
+  background-color: #2e13d2;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  position: absolute;
+  top: 1px;
+  transition: left 0.2s ease-in-out;
+  left: 1px;
+}
+.switch--button--knob--right {
+  background-color: #2e13d2;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  position: absolute;
+  top: 1px;
+  transition: left 0.2s ease-in-out;
+  left: calc(100% - 24px);
+}
